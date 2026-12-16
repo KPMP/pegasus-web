@@ -1,6 +1,9 @@
 # Changelog
 
-## Release 3.4 (unreleased)
+## Release 3.6
+
+- Schematic link update
+- Remove caching for diffex table
 
 ## Release 3.3 
 Brief Summary:
