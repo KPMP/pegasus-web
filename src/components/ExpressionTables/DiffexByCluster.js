@@ -23,8 +23,7 @@ class DiffexByCluster extends Component {
             filteredData: [],
             columnDefs: this.getColumns(),
             gradApi: null,
-            columnApi: null,
-            geneSearchValue: ''
+            columnApi: null
         };
     };
 
@@ -217,18 +216,18 @@ class DiffexByCluster extends Component {
         this.state.gridApi.refreshCells();
     }
 
-    inputChange = (e) => {
-        this.setState({geneSearchValue: e.target.value});
-    }
+    // Loading a new assay remounts the uncontrolled search field.
+    geneSearchInput = React.createRef();
 
     search = (e) => {
         e.preventDefault();
-        if (this.state.geneSearchValue.length === 0) {
+        const query = this.geneSearchInput.current.value.toLowerCase();
+        if (query.length === 0) {
             this.setState({filteredData: this.state.diffexData});
             return;
         }
         const filtered = this.state.diffexData.filter(item => {
-            return item.gene.toLowerCase().includes(this.state.geneSearchValue.toLowerCase());
+            return item.gene.toLowerCase().includes(query);
         });
         this.setState({filteredData: filtered});
     }
@@ -250,7 +249,7 @@ class DiffexByCluster extends Component {
                                         <Col>
                                             <Form onSubmit={this.search} className='diffex-table-search'>
                                                 <InputGroup>
-                                                    <Input name='geneSearchValue' type='text' placeholder='Search genes' onChange={this.inputChange} />
+                                                    <Input name='geneSearchValue' type='text' placeholder='Search genes' innerRef={this.geneSearchInput} />
                                                     <span className='input-group-text' onClick={this.search}>
                                                         <FontAwesomeIcon icon={faMagnifyingGlass} />
                                                     </span> 
